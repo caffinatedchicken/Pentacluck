@@ -2,33 +2,44 @@
 
 *As above, so bawk.*
 
-Planettimer og Salomons 44 pentakler, i én fil. / Planetary hours and the 44 pentacles of Solomon, in one file.
+Planettimer og et illustreret bibliotek med Salomons 44 pentakler. / Planetary hours and an illustrated library of the 44 pentacles of Solomon.
 
 **[▶ Åbn Pentacluck / Open Pentacluck](https://caffinatedchicken.github.io/Pentacluck/)**
 
-**Dansk:** Åbn `index.html` i en browser. Ingen installation, ingen konto.
-**English:** Open `index.html` in a browser. No install, no account.
+**Dansk:** Hent hele mappen (Code, Download ZIP), og åbn `index.html` i en browser. Ingen installation, ingen konto.
+**English:** Download the whole folder (Code, Download ZIP) and open `index.html` in a browser. No install, no account.
 
 - **Which planet rules right now:** a 24-hour dial in true proportion, with short day hours in winter and long ones in summer. The page takes the colour of the ruling planet.
 - **The day:** ruling planet, colour, metal, angel, moon phase and moon sign, plus all 24 hours for any date
 - **What matches:** pick a purpose, get the pentacles that fit
 - **When:** the next good times for each pentacle, rated by day, hour and moon
 - **How, and for how long:** a timed plan for consecrating, wearing or making one
-- **The Cluckomon Keys:** all 44 pentacles with virtue, the full verse text and a link to the 1888 engraving. Tick the ones you own.
+- **The Cluckomon Keys:** all 44 pentacles, each with its original engraving, Mathers' own description and note, the verse in Danish and English, the whole psalm, and plate number, figure number and source links so you can check it yourself
+- **Ritual mode:** the pentacle large on a dark screen, one step at a time, with the eight consecration psalms in full. Tap the pentacle to enlarge it. You never have to leave the app in the middle of a consecration.
 - **A rooster:** optional crow at sunrise or every planetary hour. Synthesised in code, no audio files. Works only while the page is open.
 - Danish and English
 
 The mascot is a Silkie, one of the few breeds with five toes, and so the only properly pentagrammatic hen. Her name is Henoch, and her psalm is 57:8: *I myself will awake early.*
 
 ## Privacy
-The app makes no network requests. Links to psalms and engravings open other sites, only when you tap them. No telemetry, cookies or external files. Your place and your pentacles are saved only in your own browser.
+The app loads nothing from other sites. No telemetry, no cookies. Your place and your pentacles are saved only in your own browser. Source links open other sites, only when you tap them.
 
-## What is from the book, and what is not
-Virtues, verses, colours, metals, angels and the psalms for consecration follow *The Key of Solomon the King*, S. L. MacGregor Mathers, 1888. The grouping by purpose, the rating of times and the minutes in the plans are Pentacluck's own.
+## Sources
+| What | From |
+|---|---|
+| Engravings, figures 11 to 53 | Plates II to XII of *The Key of Solomon the King*, S. L. MacGregor Mathers, 1888, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Pentacles_of_Solomon_(The_Key_of_Solomon_the_King)) |
+| Engraving, figure 54 (6th of the Moon) | Plate XIII, via [Sacred Texts](https://archive.sacred-texts.com/grim/kos/kos44.htm). It is not on the Commons plates. |
+| Descriptions and notes | Mathers 1888, via [Sacred Texts](https://sacred-texts.com/grim/kos/), with a few obvious scanning errors corrected |
+| Danish verses and psalms | The Bible of [1871](https://github.com/emg/Danish-Bible-OT-1871) (OT) and [1907](https://github.com/emg/Danish-Bible-NT-1907) (NT), original spelling |
+| English verses and psalms | King James Version |
 
-English verses are from the King James Version. The Danish ones are Pentacluck's own rendering of it, with Danish verse numbers, which sometimes run one higher.
+All of these are in the public domain. The engravings are cropped, scaled up three times and cleaned of paper noise. No character has been redrawn, and nothing is AI-generated.
 
-Sunrise, sunset and the Moon are calculated in the page. Sunrise can be off by a minute or two, more if there is a hill in the way.
+**Verse numbers** were checked in both Bibles. The Danish one often counts a psalm's heading as verse 1, so Mathers' Psalm 22:16-17 is Salme 22,17-18. Mathers gives no reference for the 6th of Saturn and the 4th of the Moon; Pentacluck identified them as Psalm 109:6 and Jeremiah 17:18. Ten pentacles have no Bible verse, and the app says so.
+
+**Pentacluck's own:** the grouping by purpose, the rating of times, the short Danish and English summaries and the minutes in the plans. Sunrise, sunset and the Moon are calculated in the page.
+
+**For later:** Mathers is not the only Key of Solomon. Images live in a folder per edition (`img/mathers-1888`), so other manuscripts can stand beside it one day. This started as a free planetary clock. Feature creep has been given its own planet.
 
 ## Honest note
 For fun, ritual and reflection. The hen has not verified that the 6th Pentacle of the Moon causes rain. It was already raining.
