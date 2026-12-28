@@ -16,6 +16,8 @@ Planettimer og et illustreret bibliotek med Salomons 44 pentakler. / Planetary h
 - **How, and for how long:** a timed plan for consecrating, wearing or making one
 - **The Cluckomon Keys:** all 44 pentacles, each with its original engraving, Mathers' own description and note, the verse in Danish and English, the whole psalm, and plate number, figure number and source links so you can check it yourself
 - **Ritual mode:** the pentacle large on a dark screen, one step at a time, with the eight consecration psalms in full. Tap the pentacle to enlarge it. You never have to leave the app in the middle of a consecration.
+- **The book's own directions:** some pentacles are shown, some are uncovered, one goes under water. Those steps are part of the plan.
+- **Daily devotion:** the 6th of Jupiter is the one the book wants looked at every day while repeating its verse. Own it, and it gets a card at the top. A tick for today, no streaks.
 - **A rooster:** optional crow at sunrise or every planetary hour. Synthesised in code, no audio files. Works only while the page is open.
 - Danish and English
 

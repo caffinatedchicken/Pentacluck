@@ -1,6 +1,8 @@
 // The Cluckomon Keys: kildetekster / source texts. Alt i denne fil er public domain.
 // m: S. L. MacGregor Mathers, The Key of Solomon the King (1888): [description, editor's note]
 // v: vers / verses: [henvisning, Bibelen 1871/1907, reference, King James Version]
+// w: ordene paa pentaklen, hvor kun en del af verset bruges / words on the pentacle when only part of the verse is used
+// u: bogens egen brugsanvisning / the book's own directions
 // src: kilde / source: [tavle/plate, figur/figure, billede/image, tekst/text]
 // ps: hele salmer / whole psalms: [dansk 1871, KJV]. Danske bibler tæller ofte overskriften som vers 1.
 const K={m:{
@@ -60,7 +62,7 @@ jup3:["Salme 125,1", "De, som forlade sig paa Herren, de ere som Zions Bjerg, de
 jup4:["Salme 112,3", "Gods og Rigdom er i hans Hus, og hans Retfærdighed bestaar altid.", "Psalm 112:3", "Wealth and riches shall be in his house: and his righteousness endureth for ever."],
 jup5:["Ezekiel 1,1", "Og det skete i det tredivte Aar, i den fjerde Maaned, paa den femte Dag i Maaneden, da jeg var midt iblandt de bortførte ved Floden Kebar, at Himlene aabnedes, og jeg saa Syner fra Gud.", "Ezekiel 1:1", "Now it came to pass in the thirtieth year, in the fourth month, in the fifth day of the month, as I was among the captives by the river of Chebar, that the heavens were opened, and I saw visions of God."],
 jup6:["Salme 22,17-18", "Thi Hunde have omgivet mig; de ondes Hob har omringet mig; de have gennemboret mine Hænder og mine Fødder. Jeg kan tælle alle mine Ben; de se til, de se paa mig.", "Psalm 22:16-17", "For dogs have compassed me: the assembly of the wicked have inclosed me: they pierced my hands and my feet. I may tell all my bones: they look and stare upon me."],
-jup7:["Salme 113,7", "han, som oprejser den ringe af Støvet, som ophøjer en fattig af Skarnet", "Psalm 113:7", "He raiseth up the poor out of the dust, and lifteth the needy out of the dunghill;"],
+jup7:["Salme 113,7-8", "han, som oprejser den ringe af Støvet, som ophøjer en fattig af Skarnet for at sætte ham hos Fyrster, hos sit Folks Fyrster;", "Psalm 113:7-8", "He raiseth up the poor out of the dust, and lifteth the needy out of the dunghill; That he may set him with princes, even with the princes of his people."],
 mar2:["Johannes 1,4", "I det var Liv, og Livet var Menneskenes Lys.", "John 1:4", "In him was life; and the life was the light of men."],
 mar3:["Salme 77,14", "O Gud! din Vej er i Hellighed; hvo er en Gud stor som Gud?", "Psalm 77:13", "Thy way, O God, is in the sanctuary: who is so great a God as our God?"],
 mar4:["Salme 110,5", "Herren er ved din højre Haand, han knuser Konger paa sin Vredes Dag.", "Psalm 110:5", "The Lord at thy right hand shall strike through kings in the day of his wrath."],
@@ -83,6 +85,43 @@ moo3:["Salme 40,14", "Herre! lad det behage dig at udfri mig; Herre! skynd dig a
 moo4:["Jeremias 17,18", "Lad dem, som forfølge mig, beskæmmes, men lad ikke mig beskæmmes; lad dem forfærdes, men lad ikke mig forfærdes; lad Ulykkens Dag komme over dem, og slaa dem ned med et dobbelt Slag!", "Jeremiah 17:18", "Let them be confounded that persecute me, but let not me be confounded: let them be dismayed, but let not me be dismayed: bring upon them the day of evil, and destroy them with double destruction."],
 moo5:["Salme 68,2", "Gud staar op, hans Fjender adspredes, og de, som hade ham, fly for hans Ansigt.", "Psalm 68:1", "Let God arise, let his enemies be scattered: let them also that hate him flee before him."],
 moo6:["1 Mos 7,11-12", "I det Aar, der Noa var seks Hundrede Aar gammel, i den anden Maaned, paa den syttende Dag i Maaneden, paa den Dag opbrast alle Kilder i den store Afgrund, og Himmelens Sluser oplodes. Og der var Regn paa Jorden fyrretyve Dage og fyrretyve Nætter.", "Genesis 7:11-12", "In the six hundredth year of Noah’s life, in the second month, the seventeenth day of the month, the same day were all the fountains of the great deep broken up, and the windows of heaven were opened. And the rain was upon the earth forty days and forty nights."]
+},w:{
+sat5:["en stor, mægtig og forfærdelig Gud", "A Great God, a Mighty, and a Terrible."],
+jup5:["Da jeg var midt iblandt de bortførte ved Floden Kebar, aabnedes Himlene, og jeg saa Syner fra Gud.", "As I was among the captives by the river of Chebar, the heavens were opened, and I saw visions of Elohim."],
+jup6:["De have gennemboret mine Hænder og mine Fødder. Jeg kan tælle alle mine Ben.", "They pierced my hands and my feet, I may tell all my bones."],
+mar3:["Hvo er en Gud stor som Gud?", "Who is so great a God as our Elohim?"],
+mar7:["Han lod deres Regnbyger blive til Hagel, til Ildslue i deres Land. Og han slog deres Vinstokke og deres Figentræer.", "He gave them hail for rain, and flaming fire in their land. He smote their vines also, and their fig-trees."],
+sun3:["Hans Herredømme er et evigt Herredømme, og hans Rige varer fra Slægt til Slægt.", "My Kingdom is an everlasting Kingdom, and my dominion endureth from age unto age."],
+sun4:["Opklar mine Øjne, at jeg ikke skal hensove i Døden, at min Fjende ikke skal sige: Jeg fik Overhaand over ham.", "Lighten mine eyes that I sleep not in death, lest mine enemy say, I have prevailed against him."],
+sun5:["Han skal befale sine Engle om dig at bevare dig paa alle dine Veje. De skulle bære dig paa Hænderne.", "He shall give His Angels charge over thee, to keep thee in all thy ways. They shall bear thee up in their hands."],
+sun6:["Lad deres Øjne formørkes, at de ikke se, og lad deres Lænder altid rave! De have Øjne, men se ikke.", "Let their eyes be darkened that they see not and make their loins continually to shake. They have eyes and see not."],
+sun7:["Du har løst mine Baand. Dig vil jeg ofre Takoffer og paakalde Herrens Navn.", "Thou hast broken my bonds in sunder. I will offer unto thee the sacrifice of thanksgiving, and will call upon the Name of IHVH."],
+ven2:["Sæt mig som et Segl paa dit Hjerte, som et Segl paa din Arm; thi Kærlighed er stærk som Døden.", "Place me as a signet upon thine heart, as a signet upon thine arm, for love is strong as death."],
+ven3:["Og Gud velsignede dem, og Gud sagde til dem: Vorder frugtbare og mangfoldige, og opfylder Jorden, og gører eder den underdanig.", "And the Elohim blessed them, and the Elohim said unto them, Be ye fruitful, and multiply, and replenish the earth, and subdue it."],
+ven4:["Det er Ben af mine Ben og Kød af mit Kød. Og de skulle være til eet Kød.", "This is bone of my bones, and flesh of my flesh. And they two were one flesh."],
+ven5:["Mit Hjerte er som Voks, det smelter midt i mit Liv.", "My heart is like wax, it is melted in the midst of my bowels."],
+moo4:["Lad dem, som forfølge mig, beskæmmes, men lad ikke mig beskæmmes; lad dem forfærdes, men lad ikke mig forfærdes.", "Let them be confounded who persecute me, and let me not be confounded; let them fear, and not I."],
+moo6:["Alle Kilder i den store Afgrund opbrast, og der var Regn paa Jorden.", "All the fountains of the great deep were broken up, and the rain was upon the earth."]
+},u:{
+sat1:["Vis den frem for ånderne, når de kommer. Så knæler de og adlyder.", "Show it to the spirits when they come. They kneel and obey."],
+sat3:["Laves inde i cirklen og bruges om natten, når Saturns ånder påkaldes.", "Made inside the circle and used at night, when Saturn’s spirits are invoked."],
+sat5:["Hav den hos dig, når du påkalder Saturns ånder om natten.", "Keep it with you when invoking Saturn’s spirits by night."],
+jup3:["Hav den hos dig under påkaldelsen, og vis den frem, når ånderne viser sig.", "Keep it with you during the invocation, and show it when the spirits appear."],
+jup6:["Se på den med andagt hver dag, og gentag verset, der står rundt om den. Så går du aldrig til grunde, lover bogen.", "Look at it devoutly each day, and repeat the verse that surrounds it. Then you shall never perish, the book promises."],
+jup7:["Betragt den med andagt, og gentag verset.", "Contemplate it with devotion, and repeat the verse."],
+mar2:["Læg den på det syge sted. Et supplement til lægen, ikke en erstatning.", "Lay it on the afflicted part. Alongside a doctor, not instead of one."],
+mar5:["Vis den frem. Dæmonerne kan ikke modstå synet af den.", "Show it. The demons cannot resist the sight of it."],
+mar6:["Bær den på dig, når du møder modstand.", "Wear it when you face an attack."],
+mar7:["Hold den tildækket, til du står i cirklen. Afdæk den dér i Mars’ dag og time, mens navnene på den påkaldes.", "Keep it covered until you stand in the circle. Uncover it there in the day and hour of Mars, invoking the names written on it."],
+sun4:["Hold den tildækket, og afdæk den, når ånderne er der, men ikke kan ses.", "Keep it covered, and uncover it when the spirits are present but unseen."],
+sun7:["Bringes hen til den, der er i lænker.", "Brought into the presence of the one in fetters."],
+ven3:["Vis den til den, det gælder. Påkald englen Monachiel i Venus’ dag og time, klokken et eller otte.", "Show it to the person concerned. Invoke the angel Monachiel in the day and hour of Venus, at one o’clock or at eight."],
+ven5:["Vis den til den, det gælder.", "Show it to the person concerned."],
+moo2:["Vis den frem, når der kommer storm og regn omkring cirklen. Så hører det op.", "Show it when storm and rain rise around the circle. They will cease."],
+moo3:["Bær den på dig, når du er på rejse.", "Carry it with you when you travel."],
+moo4:["Nævn englen Sophiel, og spørg om det, du vil vide om urter og sten.", "Name the angel Sophiel, and ask what you wish to know of herbs and stones."],
+moo5:["Bruges til svar i søvne: hold den hos dig, når du lægger dig, og stil dit spørgsmål. Mod natlige syner kaldes englen Iachadiel ved navnene Abdon og Dalé.", "Used for answers in sleep: keep it by you when you lie down, and ask your question. Against phantoms of the night, the angel Iachadiel is called by the names Abdon and Dalé."],
+moo6:["Læg den under vand. Så længe den ligger dér, regner det. Husk at tage den op igen.", "Place it under water. As long as it lies there, it rains. Remember to take it out again."]
 },src:{
 sat1:["II", 11, "https://commons.wikimedia.org/wiki/File:Pentacles_of_Saturn_%28Plate_II,_The_Key_of_Solomon_the_King,_1888%29.png", "https://sacred-texts.com/book/the-key-of-solomon-the-king/plate-ii"],
 sat2:["II", 12, "https://commons.wikimedia.org/wiki/File:Pentacles_of_Saturn_%28Plate_II,_The_Key_of_Solomon_the_King,_1888%29.png", "https://sacred-texts.com/book/the-key-of-solomon-the-king/plate-ii"],
