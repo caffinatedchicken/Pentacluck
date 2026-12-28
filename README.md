@@ -46,6 +46,9 @@ The engravings, Mathers' text and the Bible texts are in the public domain; Agri
 
 **For later:** Mathers is not the only Key of Solomon. Images live in a folder per edition (`img/mathers-1888`), so other manuscripts can stand beside it one day. This started as a free planetary clock. Feature creep has been given its own planet.
 
+## Next door
+[Hen Scratch](https://caffinatedchicken.github.io/HenScratch/) makes new signs from your own words. Pentacluck keeps the old ones as they are.
+
 ## Honest note
 For fun, ritual and reflection. The hen has not verified that the 6th Pentacle of the Moon causes rain. It was already raining.
 

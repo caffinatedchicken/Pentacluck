@@ -28,12 +28,12 @@ label{display:grid;gap:4px;color:var(--mut);font-size:15px}label.ck{display:flex
 #top h1{font-size:clamp(36px,7vw,52px)}#top p{font-size:18px}
 #dial{width:100%;max-width:470px;margin:auto;display:block}#dial [data-h]{cursor:pointer}
 #dial text{fill:#fff;text-anchor:middle}
-#bar{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;margin-bottom:26px}#bar b{font:25px Georgia,serif}#bar i{font-family:Georgia,serif;flex:1 1 7em}#bar button{background:none;border-color:currentColor}
+#bar{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;margin-bottom:26px}#bar b{font:25px Georgia,serif}#bar i{font-family:Georgia,serif;flex:1 1 7em}#bar button{background:none;border-color:currentColor}#bar a{color:inherit;min-height:44px;display:inline-flex;align-items:center}
 #facts{display:grid;gap:0;margin:16px 0 0}#facts div{display:grid;grid-template-columns:6.5em 1fr;padding:8px 0;border-top:1px solid currentColor}#facts dd{margin:0;font-weight:500}
 @media(min-width:760px){#top .in{grid-template-columns:1fr 1.05fr}}
 </style>
 <section id="top" class="band"><div class="in">
-<div><div id="bar"><b>Pentacluck</b><i>As above, so bawk</i><button id="lang">English</button></div><h1 id="now">Pentacluck</h1><p id="nowp"></p><dl id="facts"></dl></div>
+<div><div id="bar"><b>Pentacluck</b><i>As above, so bawk</i><a href="https://caffinatedchicken.github.io/HenScratch/" data-en="Make your own sign">Lav dit eget tegn</a><button id="lang">English</button></div><h1 id="now">Pentacluck</h1><p id="nowp"></p><dl id="facts"></dl></div>
 <svg id="dial" viewBox="0 -96 400 496" role="img" aria-label="24 planettimer / 24 planetary hours"></svg>
 </div></section>
 
@@ -106,6 +106,7 @@ img[src*="mathers"]{background:#fff;border:3px solid;border-radius:50%;padding:2
 <section class="band" style="background:var(--soft)"><div class="in">
 <h2>The Cluckomon Keys</h2><p data-en="All 44 pentacles. Tap one to get its times and a plan.">Alle 44 pentakler. Tryk på en for at få tider og en plan.</p>
 <div class="pick" id="filt"></div><div id="all" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))"></div>
+<h3 data-en="None of them fits?" style="margin-top:32px">Passer ingen af dem?</h3><p><span data-en="Solomon did not think of everything.">Salomon tænkte ikke på alt.</span> <a href="https://caffinatedchicken.github.io/HenScratch/" data-en="Hen Scratch turns your own sentence into a sign">Hen Scratch laver din egen sætning om til et tegn</a>.</p>
 </div></section>
 
 <style>#set .f{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));max-width:640px;margin:16px 0}</style>
