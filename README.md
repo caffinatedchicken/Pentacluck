@@ -4,6 +4,8 @@
 
 Planettimer og Salomons 44 pentakler, i én fil. / Planetary hours and the 44 pentacles of Solomon, in one file.
 
+**[▶ Åbn Pentacluck / Open Pentacluck](https://caffinatedchicken.github.io/Pentacluck/)**
+
 **Dansk:** Åbn `index.html` i en browser. Ingen installation, ingen konto.
 **English:** Open `index.html` in a browser. No install, no account.
 
