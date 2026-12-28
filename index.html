@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8">
+<title>Pentacluck</title>
+<meta name="description" content="Planetary hours and the 44 pentacles of the Key of Solomon, with a hen. Works offline, Danish and English.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131114);--ink:light-dark(#171418,#f3eff2);--mut:light-dark(#5d5760,#b5adb6);--line:light-dark(#d9d3da,#3a353d);--soft:light-dark(#f3f0f4,#1f1b22);--pc:#1f4fd1;--pi:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,5vw,42px)}h3{font-size:25px}p{margin:8px 0;max-width:66ch}
+.band{padding:clamp(30px,5vw,60px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.g svg{width:56%;height:56%;display:block}.gl{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button,select,input{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:8px 12px}
+input,select{width:100%}button{cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--ink);margin:0}
+label{display:grid;gap:4px;color:var(--mut);font-size:15px}label.ck{display:flex;align-items:center;gap:10px;min-height:44px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mut{color:var(--mut)}.sm{font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#top{background:var(--pc);color:var(--pi);transition:background .6s}
+#top .in{display:grid;gap:20px;align-items:center}
+#top h1{font-size:clamp(36px,7vw,52px)}#top p{font-size:18px}
+#dial{width:100%;max-width:470px;margin:auto;display:block}#dial [data-h]{cursor:pointer}
+#dial text{fill:#fff;text-anchor:middle}
+#bar{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;margin-bottom:26px}#bar b{font:25px Georgia,serif}#bar i{font-family:Georgia,serif;flex:1 1 7em}#bar button{background:none;border-color:currentColor}
+#facts{display:grid;gap:0;margin:16px 0 0}#facts div{display:grid;grid-template-columns:6.5em 1fr;padding:8px 0;border-top:1px solid currentColor}#facts dd{margin:0;font-weight:500}
+@media(min-width:760px){#top .in{grid-template-columns:1fr 1.05fr}}
+</style>
+<section id="top" class="band"><div class="in">
+<div><div id="bar"><b>Pentacluck</b><i>As above, so bawk</i><button id="lang">English</button></div><h1 id="now">Pentacluck</h1><p id="nowp"></p><dl id="facts"></dl></div>
+<svg id="dial" viewBox="0 -96 400 496" role="img" aria-label="24 planettimer / 24 planetary hours"></svg>
+</div></section>
+
+<style>
+#goal{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));margin-top:4px}
+.pent{display:grid;grid-template-columns:54px 1fr;gap:12px;text-align:left;padding:12px;align-items:start;line-height:1.35}
+.pent>.g{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:27px}
+.pent b{display:block}.pent[aria-pressed=true]{outline:3px solid var(--ink)}
+.tag{font-weight:700;font-size:14px}
+</style>
+<section class="band"><div class="in">
+<h2 data-en="What do you want the magic for?">Hvad vil du bruge magien til?</h2>
+<div class="pick" id="goals"></div>
+<div id="goal"></div>
+</div></section>
+
+<style>
+#plan{background:var(--soft)}#plan .cols{display:grid;gap:32px;margin-top:22px}
+#head{display:flex;gap:16px;align-items:center}#head>.g{flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:44px}
+#wins{display:grid;gap:8px;margin:12px 0}#wins button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;width:100%}
+#wins button[aria-pressed=true]{background:var(--ink);color:var(--bg)}#wins button[aria-pressed=true] .mut{color:inherit}
+#steps{list-style:none;padding:0;margin:14px 0}#steps li{display:grid;grid-template-columns:4em 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+#steps b{display:block}#steps time{font:21px Georgia,serif}#steps .on{background:var(--pc);color:var(--pi);padding-inline:10px}
+#pdl div{padding:7px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:7em 1fr}#pdl dt{color:var(--mut)}#pdl dd{margin:0}
+@media(min-width:860px){#plan .cols{grid-template-columns:1fr 1.15fr}}
+</style>
+<section class="band" id="plan"><div class="in">
+<div id="head"></div>
+<div class="pick" id="modes"></div>
+<div class="cols">
+<div><h3 data-en="When">Hvornår</h3><p id="why" class="mut"></p><label class="ck"><input type="checkbox" id="awake"><span data-en="Only between 8 and 23">Kun mellem 8 og 23</span></label><div id="wins"></div><dl id="pdl"></dl></div>
+<div><h3 data-en="How, and for how long">Hvordan og hvor længe</h3><p id="len"></p><ol id="steps"></ol><div class="row"><button id="copy" data-en="Copy the plan">Kopiér planen</button><span id="copied" role="status" class="mut"></span></div>
+<p class="sm mut" data-en="The order follows Mathers' edition. The minutes are this app's suggestion: the book only says it is best to finish within the hour. Air the room when burning incense, and never leave a lit candle.">Rækkefølgen følger Mathers' udgave. Minutterne er appens forslag: bogen siger kun, at man helst skal blive færdig inden for timen. Luft ud ved røgelse, og gå ikke fra levende lys.</p></div>
+</div></div></section>
+
+<style>
+#hours{display:grid;gap:0 36px;margin-top:16px}#hours h3{margin:18px 0 6px}
+.hr{display:grid;grid-template-columns:34px 7.4em 1fr;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.hr .g{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px}.hr.on{font-weight:700}.hr.past{opacity:.62}
+#dnav input{width:auto}@media(min-width:760px){#hours{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band"><div class="in">
+<h2 id="dtitle"></h2><p id="dgood"></p>
+<div class="row" id="dnav"><button id="prev" aria-label="Forrige dag">←</button><input type="date" id="date" aria-label="Dato"><button id="next" aria-label="Næste dag">→</button><button id="today" data-en="Today">I dag</button></div>
+<div id="hours"></div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="in">
+<h2>The Cluckomon Keys</h2><p data-en="All 44 pentacles. Tap one to get its times and a plan.">Alle 44 pentakler. Tryk på en for at få tider og en plan.</p>
+<div class="pick" id="filt"></div><div id="all" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))"></div>
+</div></section>
+
+<style>#set .f{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));max-width:640px;margin:16px 0}</style>
+<section class="band" id="set"><div class="in">
+<h2 data-en="Place and sources">Sted og kilder</h2>
+<div class="f"><label><span data-en="City">By</span><select id="city"></select></label><label><span data-en="Latitude">Breddegrad</span><input id="lat" type="number" step="0.01" min="-66" max="66"></label><label><span data-en="Longitude">Længdegrad</span><input id="lon" type="number" step="0.01" min="-180" max="180"></label></div>
+<h3 data-en="The rooster">Hanen</h3>
+<div class="f"><label><span data-en="Crow">Hanegal</span><select id="crow"><option value="off" data-en="Off">Fra</option><option value="rise" data-en="At sunrise">Ved solopgang</option><option value="hour" data-en="Every planetary hour">Hver planettime</option></select></label><button id="test" style="align-self:end">BAWK</button></div>
+<p class="mut sm" data-en="Only works while the page is open and the screen is on. In June sunrise is around 4:30 in Denmark, so choose wisely.">Virker kun, mens siden er åben og skærmen er tændt. I juni er solopgang omkring kl. 4.30, så vælg med omtanke.</p>
+<p data-en="Sunrise to sunset is split into 12, and the night into 12. That is why day hours are short in winter and long in summer. The planetary day begins at sunrise, so before sunrise you still belong to yesterday. Clock times follow your device's time zone.">Solopgang til solnedgang deles i 12, og natten deles i 12. Derfor er dagtimerne korte om vinteren og lange om sommeren. Det planetariske døgn begynder ved solopgang, så før solopgang hører du stadig til i går. Klokkeslæt følger din enheds tidszone.</p>
+<p><span data-en="The pentacles' virtues, verses, colours, metals and angels come from">Pentaklernes virkninger, vers, farver, metaller og engle er fra</span> <a href="https://sacred-texts.com/grim/kos/">The Key of Solomon the King</a> <span data-en="(Mathers, 1888). Psalm numbers are the common English ones. The grouping by purpose is this app's own.">(Mathers, 1888). Salmenumre er de almindelige engelske, som også danske bibler bruger. Inddelingen i formål er appens egen.</span></p>
+<p data-en="The book mentions cinnabar (mercury) and lead. Both are poisonous: use red ink or paint and another metal instead.">Bogen nævner cinnober (kviksølv) og bly. Begge dele er giftige: brug rød blæk eller maling og et andet metal i stedet.</p>
+<p class="mut sm" data-en="Your choices are saved only in this browser. The page makes no network requests. For fun, ritual and reflection.">Dine valg gemmes kun i denne browser. Siden laver ingen netværkskald. Til leg, ritual og eftertanke.</p>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),R=Math.PI/180,sin=x=>Math.sin(x*R),cos=x=>Math.cos(x*R),mod=(a,n)=>((a%n)+n)%n,D=864e5;
+let li=0;const q2=v=>Array.isArray(v)?v[li]:v,_=(d,e)=>li?e:d;
+const P={ // chaldæisk rækkefølge / Chaldean order. n navn, e ejefald, col farve, met metal
+sat:{n:'Saturn',e:['Saturns','Saturn'],c:'#4b4852',i:'#fff',col:['Sort','Black'],met:['Bly (giftigt)','Lead (poisonous)'],arc:'Tzaphqiel',ang:'Cassiel',good:['bygninger, grænser, høst, afslutninger og kontakt med de døde','buildings, boundaries, harvest, endings and contact with the dead'],s:'M9 2.5v13.5M6 6h6M9 11c2-4 8-3 8 1c0 4-4 4-4 7c0 2 2 2.5 3.5 1.3'},
+jup:{n:'Jupiter',e:['Jupiters','Jupiter'],c:'#1f4fd1',i:'#fff',col:['Blå','Blue'],met:['Tin','Tin'],arc:'Tzadiqel',ang:'Sachiel',good:['ære, rigdom, venskaber, godt helbred og at få det, du ønsker','honour, riches, friendships, good health and getting what you wish for'],s:'M5 7c1-4.5 7.5-4 7.5 1c0 4-4 7-7.5 8h14M16.5 3.5v17.5'},
+mar:{n:'Mars',e:['Mars’','Mars'],c:'#c3202c',i:'#fff',col:['Rød','Red'],met:['Jern','Iron'],arc:'Khamael',ang:'Zamael',good:['mod, kamp og at overvinde modstand','courage, struggle and overcoming resistance'],s:'M15.5 14a5.5 5.5 0 1 0-11 0a5.5 5.5 0 1 0 11 0M14 10L20 4M15 4h5v5'},
+sun:{n:['Solen','Sun'],e:['Solens','the Sun'],c:'#f3c50b',i:'#171418',col:['Gul','Yellow'],met:['Guld','Gold'],arc:'Raphael',ang:'Michael',good:['håb, held, fremgang, spådom, gunst og forsoning','hope, fortune, gain, divination, favour and reconciliation'],s:'M20 12a8 8 0 1 0-16 0a8 8 0 1 0 16 0M12 11.9v.2'},
+ven:{n:'Venus',e:['Venus’','Venus'],c:'#1b7f45',i:'#fff',col:['Grøn','Green'],met:['Kobber','Copper'],arc:'Haniel',ang:'Anael',good:['kærlighed, venskab, venlighed og rejser','love, friendship, kindness and travel'],s:'M17 8a5 5 0 1 0-10 0a5 5 0 1 0 10 0M12 13v9M8.5 17.5h7'},
+mer:{n:['Merkur','Mercury'],e:['Merkurs','Mercury'],c:'#76409f',i:'#fff',col:['Lilla eller blandede farver','Purple or mixed colours'],met:['Kviksølv (giftigt)','Mercury (poisonous)'],arc:'Michael',ang:'Raphael',good:['veltalenhed, viden, skrift, handel, spådom, spil og spøg','eloquence, knowledge, writing, trade, divination, games and jests'],s:'M16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0M7 3a5 5 0 0 0 10 0M12 16v6M9 19h6'},
+moo:{n:['Månen','Moon'],e:['Månens','the Moon'],c:'#ccd1d9',i:'#171418',col:['Hvid eller sølv','White or silver'],met:['Sølv','Silver'],arc:'Gabriel',ang:'Gabriel',good:['rejser, beskeder, forsoning, drømme og alt med vand','travel, messages, reconciliation, dreams and everything to do with water'],s:'M8 3a9 9 0 1 1 0 18a10.5 10.5 0 0 0 0-18'}};
+const O=Object.keys(P),WD=['sun','moo','mar','mer','jup','ven','sat'],cap=s=>s[0].toUpperCase()+s.slice(1);
+// [virkning da, virkning en, vers, særligt da, særligt en]
+const T={sat:[['Får ånder til at underkaste sig','Makes spirits submit','Salme 72,9'],['Mod modstandere, og dæmper ånders hovmod','Against adversaries; curbs the pride of spirits','Salme 72,8'],['Til natlige påkaldelser af Saturns ånder','For calling Saturn’s spirits by night','','Bruges om natten i cirklen','Used at night within the circle'],['Ødelæggelse og død; ånder, der bringer nyt fra syd','Ruin and death; spirits bringing news from the south','5 Mos 6,4 og Salme 109,18'],['Beskytter den, der påkalder om natten, og jager skattevogtere væk','Protects those who invoke by night and drives off treasure guardians','5 Mos 10,17'],['Forbandelse: dæmonisk besættelse af den, man nævner','A curse: demonic obsession of the person named',''],['Fremkalder jordskælv','Causes earthquakes','Salme 18,7']],
+jup:[['Påkalder Jupiters ånder, især Parasiel, der viser skatte','Calls Jupiter’s spirits, above all Parasiel, who shows treasure',''],['Ære, rigdom, værdighed og sindsro','Honour, riches, dignity and peace of mind','Salme 112,3','Bogens version er tegnet på jomfrupergament','The book’s version is drawn on virgin parchment'],['Beskytter den, der påkalder, og får ånder til at adlyde','Protects the one who invokes and makes spirits obey','Salme 125,1'],['Rigdom og ære','Riches and honour','Salme 112,3','Sølv, i Jupiters dag og time, når Jupiter står i Krebsen. Det sker først igen omkring 2037.','Silver, in the day and hour of Jupiter, with Jupiter in Cancer. That next happens around 2037.'],['Sikre syner','Assured visions','Ezekiel 1,1'],['Beskytter mod alle jordiske farer','Protects against all earthly dangers','Salme 22,16-17','Betragtes med andagt hver dag, mens verset gentages','Contemplated devoutly each day while repeating the verse'],['Mod fattigdom, og jager skattevogtere væk','Against poverty; drives off treasure guardians','Salme 113,7']],
+mar:[['Påkalder Mars’ ånder','Calls the spirits of Mars',''],['Mod sygdom, lagt på det syge sted','Against illness, laid on the afflicted part','Johannes 1,4','Et supplement til lægen, ikke en erstatning','Alongside a doctor, not instead of one'],['Vækker strid, og hjælper mod fjender','Stirs up strife and helps against enemies','Salme 77,13'],['Kraft og sejr i kamp','Power and victory in battle','Salme 110,5'],['Skræmmer dæmoner, som må adlyde','Terrifies demons, who must obey','Salme 91,13','Bogens version er på jomfrupergament','The book’s version is on virgin parchment'],['Beskytter i kamp; fjendens våben vender sig mod ham selv','Protects in combat; the enemy’s weapons turn on him','Salme 37,15'],['Kalder hagl og storm','Calls hail and storm','Salme 105,32-33','Mars’ dag og time','The day and hour of Mars']],
+sun:[['Shaddais ansigt, som alle ånder ærer','The face of Shaddai, which all spirits honour',''],['Dæmper solåndernes hovmod','Curbs the pride of the solar spirits',''],['Rige, indflydelse og ry','Dominion, influence and renown','Ligner Daniel 4,34'],['Gør usynlige ånder synlige','Makes unseen spirits visible','Salme 13,3-4'],['Hurtig rejse over lange afstande','Swift travel over long distances','Salme 91,11-12'],['Usynlighed','Invisibility','Salme 69,23 og 135,16'],['Befrier fra lænker og fangenskab','Frees from chains and captivity','Salme 116,16-17','Guld, i Solens dag og time','Gold, in the day and hour of the Sun']],
+ven:[['Styrer Venus’ ånder','Governs the spirits of Venus',''],['Nåde, ære og opfyldte ønsker','Grace, honour and wishes fulfilled','Højsangen 8,6'],['Tiltrækker kærlighed, når den vises frem','Attracts love when shown','1 Mos 1,28','Monachiel påkaldes i Venus’ dag og time, kl. 1 eller 8','Monachiel is called in the day and hour of Venus, at one or eight o’clock'],['Får ånder til at hente en bestemt person','Makes spirits bring a certain person','1 Mos 2,23-24'],['Vækker kærlighed, når den vises frem','Awakens love when shown','Salme 22,14']],
+mer:[['Påkalder ånder under himmelhvælvingen','Calls the spirits beneath the firmament',''],['Opnår det, der går mod naturens orden','Achieves what runs against the order of nature',''],['Påkalder Merkurs ånder','Calls the spirits of Mercury',''],['Forståelse og skjult viden','Understanding and hidden knowledge',''],['Styrer Merkurs ånder og åbner lukkede døre','Commands Mercury’s spirits and opens closed doors','Salme 24,7']],
+moo:[['Påkalder Månens ånder og åbner låste døre','Calls the Moon’s spirits and opens locked doors','Salme 107,16'],['Beskytter mod farer på vand og stiller storm','Protects against dangers on water and calms storms','Salme 56,11'],['Beskytter på rejse, om natten og på vand','Protects on journeys, by night and on water','Salme 40,13'],['Værner mod ondt; Sophiel lærer om urter og sten','Guards against evil; Sophiel teaches of herbs and stones',''],['Svar i søvne, og værn mod natlige syner','Answers in sleep, and a guard against night phantoms','Salme 68,1'],['Kalder regn','Calls rain','1 Mos 7,11-12','Sølv, lagt under vand, i Månens dag og time','Silver, placed under water, in the day and hour of the Moon']]};
+const vers=v=>li?v.replace(/Salme/g,'Psalm').replace('1 Mos','Genesis').replace('5 Mos','Deuteronomy').replace('Johannes','John').replace('Højsangen','Song of Songs').replace('Ligner','Resembles').replace(' og ',' and ').replace(/(\d),(\d)/g,'$1:$2'):v;
+const all=O.flatMap(p=>T[p].map((t,k)=>({id:p+(k+1),p,k:k+1,use:[t[0],t[1]],v:t[2],x:t[3]&&[t[3],t[4]]}))),by=Object.fromEntries(all.map(a=>[a.id,a]));
+const G={'Penge og held':['jup2','jup4','jup7','sun3'],'Beskyttelse':['jup6','moo4','moo5','mar6','sat2'],'Drømme og syner':['moo5','jup5','sun4'],'Viden':['mer4','mer2','moo4'],'Kærlighed':['ven3','ven5','ven2'],'Rejse':['moo3','moo2','sun5'],'Åbne døre':['mer5','moo1','sun7'],'Mod og sejr':['mar4','mar6','sun3'],'Sindsro':['jup2'],'Helbred':['mar2'],'Dårligt vejr':['moo6','mar7']};
+const GE={'Penge og held': 'Money and luck', 'Beskyttelse': 'Protection', 'Drømme og syner': 'Dreams and visions', 'Viden': 'Knowledge', 'Kærlighed': 'Love', 'Rejse': 'Travel', 'Åbne døre': 'Opening doors', 'Mod og sejr': 'Courage and victory', 'Sindsro': 'Peace of mind', 'Helbred': 'Health', 'Dårligt vejr': 'Bad weather'};
+const C={'København':[55.68,12.57],'Aarhus':[56.16,10.20],'Odense':[55.40,10.39],'Aalborg':[57.05,9.92],'Esbjerg':[55.48,8.45],'Rønne':[55.10,14.71],'Næstved':[55.23,11.76],'Viborg':[56.45,9.40],'Tórshavn':[62.01,-6.77]};
+let S={city:'København',lat:55.68,lon:12.57,goal:'Penge og held',pen:'jup2',mode:'vie',awake:true,mine:[],filt:'jup',crow:'off',lang:''};
+try{Object.assign(S,JSON.parse(localStorage.planettimer||'{}'))}catch(e){}
+if(!S.lang)S.lang=(navigator.languages||[]).some(l=>/^da/i.test(l))||Intl.DateTimeFormat().resolvedOptions().timeZone=='Europe/Copenhagen'?'da':'en';if(!by[S.pen])S.pen='jup2';if(!G[S.goal])S.goal='Penge og held';
+const save=()=>{try{localStorage.planettimer=JSON.stringify(S)}catch(e){}};
+//ASTRO
+const cent=t=>(t/D+2440587.5-2451545)/36525;
+function sunPos(t){const T=cent(t),L=280.46646+36000.76983*T,M=357.52911+35999.05029*T,e=.016708634-.000042037*T,
+ l=L+(1.914602-.004817*T)*sin(M)+.019993*sin(2*M)+.000289*sin(3*M)-.00569-.00478*sin(125.04-1934.136*T),ep=23.4393-.013*T+.00256*cos(125.04-1934.136*T),y=Math.tan(ep/2*R)**2;
+ return{l:mod(l,360),dec:Math.asin(sin(ep)*sin(l))/R,eq:4/R*(y*sin(2*L)-2*e*sin(M)+4*e*y*sin(M)*cos(2*L)-.5*y*y*sin(4*L)-1.25*e*e*sin(2*M))}}
+function moonLon(t){const T=cent(t),L=218.3164477+481267.88123421*T,d=297.8501921+445267.1114034*T,M=357.5291092+35999.0502909*T,m=134.9633964+477198.8675055*T,F=93.272095+483202.0175233*T;
+ return mod(L+6.288774*sin(m)+1.274027*sin(2*d-m)+.658314*sin(2*d)+.213618*sin(2*m)-.185116*sin(M)-.114332*sin(2*F)+.058793*sin(2*d-2*m)+.057066*sin(2*d-M-m)+.053322*sin(2*d+m)+.045758*sin(2*d-M)-.040923*sin(M-m)-.03472*sin(d)-.030383*sin(M+m),360)}
+function rise(y,mo,da,up){const n=Date.UTC(y,mo,da,12)-S.lon*24e4;let t=n;for(let k=0;k<4;k++){const s=sunPos(t),c=(cos(90.833)-sin(S.lat)*sin(s.dec))/(cos(S.lat)*cos(s.dec));if(Math.abs(c)>1)return NaN;t=n-s.eq*6e4+(up?-1:1)*Math.acos(c)/R*24e4}return t}
+const Z=[['Vædderen','Aries'],['Tyren','Taurus'],['Tvillingerne','Gemini'],['Krebsen','Cancer'],['Løven','Leo'],['Jomfruen','Virgo'],['Vægten','Libra'],['Skorpionen','Scorpio'],['Skytten','Sagittarius'],['Stenbukken','Capricorn'],['Vandmanden','Aquarius'],['Fiskene','Pisces']],EL=[['ild','fire'],['jord','earth'],['luft','air'],['vand','water']];
+function moon(t){const l=moonLon(t),a=mod(l-sunPos(t).l,360),z=Math.floor(l/30);return{a,wax:a<180,dark:a<12||a>348,sign:Z[z],el:EL[z%4],pct:Math.round((1-cos(a))*50),
+ name:a<12||a>348?['nymåne','new']:a<84?['tiltagende segl','a waxing crescent']:a<96?['første kvarter','at first quarter']:a<168?['tiltagende','waxing']:a<192?['fuldmåne','full']:a<264?['aftagende','waning']:a<276?['sidste kvarter','at last quarter']:['aftagende segl','a waning crescent']}}
+function day(d){const y=d.getFullYear(),m=d.getMonth(),q=d.getDate(),a=rise(y,m,q,1),b=rise(y,m,q,0),c=rise(y,m,q+1,1),r=WD[d.getDay()],h=[];
+ for(let k=0;k<24;k++){const s=k<12?a+(b-a)/12*k:b+(c-b)/12*(k-12),e=k<12?a+(b-a)/12*(k+1):b+(c-b)/12*(k-11);h.push({k,s,e,p:O[(O.indexOf(r)+k)%7],day:r})}return{d,r,a,b,c,h}}
+//SLUT
+const wd=d=>d.toLocaleDateString(_('da-DK','en-GB'),{weekday:'long'}),add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12),hm=t=>new Date(t).toLocaleTimeString(_('da-DK','en-GB'),{hour:'2-digit',minute:'2-digit'}),dm=t=>{const d=new Date(t);return wd(d)+' '+d.toLocaleDateString(_('da-DK','en-GB'),{day:'numeric',month:'short'})},iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const cur=t=>{const n=add(new Date(t),0);const x=day(n);return t<x.a?day(add(n,-1)):x};
+const gl=(p,x,y,z,c)=>`<svg class="gl" viewBox="0 0 24 24" ${z?`x="${x-z/2}" y="${y-z/2}" width="${z}" height="${z}" style="color:${c}"`:''} aria-hidden="true"><path d="${P[p].s}"/></svg>`,ball=p=>`<span class="g" style="background:${P[p].c};color:${P[p].i}">${gl(p)}</span>`,dur=ms=>{const m=Math.max(1,Math.round(ms/6e4));return m<60?m+' min':Math.floor(m/60)+_(' t ',' h ')+(m%60?m%60+' min':'')};
+// Silkie: den ene af de få høns med fem tæer, og derfor den eneste rigtige pentagramhøne
+const HEN=(()=>{const c=(l,f)=>l.map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="${f}"/>`).join(''),foot=x=>`<path d="M${x} -14V5M${x-13} 11L${x} 5L${x-7} 14M${x} 5V15M${x} 5L${x+7} 14M${x} 5L${x+13} 11" stroke="#a9b8cf" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+return`<g aria-hidden="true">${foot(188)}${foot(214)}${c([[163,-38,15],[158,-52,12],[170,-60,12],[178,-22,14],[196,-16,15],[214,-18,15],[228,-30,16],[232,-46,15],[180,-42,20],[206,-38,24],[225,-58,16]],'#29242c')}${c([[178,-50,13],[190,-32,16],[208,-30,17]],'#39323d')}<path d="M170 -38q8 14 26 12M176 -28q10 10 26 5M196 -46q-4 14 8 20" stroke="#5a5160" stroke-width="2.5" fill="none" stroke-linecap="round"/>${c([[229,-76,8],[238,-82,9],[222,-70,8],[246,-76,7]],'#39323d')}${c([[236,-64,14]],'#29242c')}<path d="M248 -67l13 5l-13 5z" fill="#8ea0bb"/><path d="M243 -76q3 -7 7 -3q5 0 2 6z" fill="#8c2f55"/><circle cx="234" cy="-57" r="4.5" fill="#4cc3cf"/><circle cx="242" cy="-67" r="3" fill="#fff"/><circle cx="243" cy="-67" r="1.7" fill="#000"/></g>`})();
+let sel=null,view=null,win=null,W=[];
+const ord=k=>k+(['th','st','nd','rd'][k]||'th'),name=a=>_(`${a.k}. pentakel for ${q2(P[a.p].n)}`,`${ord(a.k)} Pentacle of ${P[a.p].e[1]}`),card=a=>`<button class="pent" data-pen="${a.id}" aria-pressed="${S.pen==a.id}">${ball(a.p)}<span><b>${name(a)}</b>${q2(a.use)}${S.mine.includes(a.id)?'<span class="tag"><br>'+_('Du har den','You have it')+'</span>':''}</span></button>`;
+
+function hero(){const t=Date.now(),x=cur(t);if(isNaN(x.a)||isNaN(x.b)||isNaN(x.c)){$('now').textContent=_('Solen går ikke op eller ned her','No sunrise or sunset here');$('nowp').textContent=_('Planettimer kræver solopgang og solnedgang. Vælg et andet sted nederst.','Planetary hours need a sunrise and a sunset. Choose another place at the bottom.');$('dial').innerHTML=$('facts').innerHTML='';return}
+ const h=x.h.find(h=>t<h.e)||x.h[23],p=P[h.p],nx=h.k<23?x.h[h.k+1]:day(add(x.d,1)).h[0],m=moon(t),r=document.documentElement.style;r.setProperty('--pc',p.c);r.setProperty('--pi',p.i);
+ $('now').textContent=_(`Det er ${p.e[0]} time`,`It is the hour of ${p.e[1]}`);$('nowp').textContent=_(`${dur(h.e-t)} tilbage. God til ${p.good[0]}.`,`${dur(h.e-t)} left. Good for ${p.good[1]}.`);
+ $('facts').innerHTML=[[_('Dagen','Day'),_(`${P[x.r].e[0]} dag (${wd(x.d)})`,`Day of ${P[x.r].e[1]} (${wd(x.d)})`)],[_('Næste','Next'),`${q2(P[nx.p].n)} ${_('kl.','at')} ${hm(nx.s)}`],[_('Månen','Moon'),`${cap(q2(m.name))}, ${m.pct} % ${_('lys','lit')}, ${_('i','in')} ${q2(m.sign)}`],[_('Solen','Sun'),`${hm(x.a)} ${_('til','to')} ${hm(x.b)}`],[_('En time er','An hour is'),`${dur(x.h[0].e-x.h[0].s)} ${_('om dagen','by day')}, ${dur(x.h[12].e-x.h[12].s)} ${_('om natten','by night')}`]].map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('');
+ const mid=(x.a+x.b)/2,A=t=>(t-mid)/D*360,q=(r,a)=>[200+r*sin(a),200-r*cos(a)].map(v=>v.toFixed(1)).join(' '),s=sel!=null?x.h[sel]:h;
+ $('dial').innerHTML=`<circle cx="200" cy="200" r="198" fill="#171418"/>`+x.h.map(v=>{const a=A(v.s)+.4,b=A(v.e)-.4,c=(a+b)/2,o=v==s?192:182,i=v.k<12?118:128;return`<g data-h="${v.k}"><path d="M${q(i,a)}L${q(o,a)}A${o} ${o} 0 0 1 ${q(o,b)}L${q(i,b)}A${i} ${i} 0 0 0 ${q(i,a)}Z" fill="${P[v.p].c}" ${v==s?'stroke="#fff" stroke-width="3"':''}/>${gl(v.p,200+157*sin(c),200-157*cos(c),v.k<12&&x.b-x.a<9*36e5?17:25,P[v.p].i)}</g>`}).join('')+
+ `<path d="M${q(100,A(t))}L${q(196,A(t))}" stroke="#fff" stroke-width="4" stroke-linecap="round"/>${gl(s.p,200,147,56,"#fff")}<text x="200" y="208" font-size="25" font-weight="700">${q2(P[s.p].n)}</text><text x="200" y="233" font-size="19">${hm(s.s)} ${_("til","to")} ${hm(s.e)}</text><text x="200" y="256" font-size="15" style="fill:#c9c1cb">${s.k<12?_(s.k+1+'. time om dagen',ord(s.k+1)+' hour of the day'):_(s.k-11+'. time om natten',ord(s.k-11)+' hour of the night')}</text>`+HEN}
+
+function goals(){$('goals').innerHTML=Object.keys(G).map(g=>`<button data-goal="${g}" aria-pressed="${g==S.goal}">${_(g,GE[g])}</button>`).join('');$('goal').innerHTML=G[S.goal].map(i=>card(by[i])).join('')}
+function lib(){$('filt').innerHTML=[['mine',_('Mine','Mine')],...O.map(p=>[p,q2(P[p].n)])].map(f=>`<button data-f="${f[0]}" aria-pressed="${S.filt==f[0]}">${f[1]}</button>`).join('');
+ $('all').innerHTML=all.filter(a=>S.filt=='mine'?S.mine.includes(a.id):a.p==S.filt).map(card).join('')||_('<p>Ingen endnu. Åbn en pentakel, og sæt flueben ved “Jeg har den”.</p>','<p>None yet. Open a pentacle and tick “I have it”.</p>')}
+function find(){const a=by[S.pen],p=S.mode=='lav'&&!['jup4','mar7','sun7','moo6'].includes(a.id)?'mer':a.p,t=Date.now(),d0=cur(t).d,o=[];let any=0,full=0;
+ for(let k=0;k<70&&!(full>=2&&o.length>=7);k++){for(const h of day(add(d0,k)).h){if(h.p!=p||!(h.e>t+6e5))continue;const s=Math.max(h.s,t),H=new Date(s).getHours();if(S.awake&&(H<8||new Date(h.e-1).getHours()<8||H>=23))continue;
+  const m=moon((h.s+h.e)/2),same=h.day==p,best=same&&m.wax&&!m.dark;if(!same&&any)continue;if(!same)any=1;if(same&&!best&&o.filter(w=>w.r==2).length>=3)continue;if(best&&full>=3)continue;if(best)full++;o.push({...h,m,r:best?3:same?2:1})}}
+ return{p,o}}
+function plan(keep){const a=by[S.pen],p=P[a.p],F=find(),old=keep&&win;W=F.o;win=W.find(w=>old&&w.s==old.s)||(S.mode!='brug'&&W.find(w=>w.r==3))||W[0];const h=P[F.p];
+ $('head').innerHTML=ball(a.p)+`<div><h2>${name(a)}</h2><p>${q2(a.use)}.</p><label class="ck"><input type="checkbox" id="have" ${S.mine.includes(a.id)?'checked':''}>${_('Jeg har den','I have it')}</label></div>`;
+ $('modes').innerHTML=[['vie',_('Vie den','Consecrate it')],['brug',_('Bruge eller bære den','Use or wear it')],['lav',_('Lave den selv','Make it yourself')]].map(m=>`<button data-mode="${m[0]}" aria-pressed="${S.mode==m[0]}">${m[1]}</button>`).join('');
+ $('why').textContent=S.mode=='lav'&&F.p=='mer'?_('Bogen laver pentakler i Merkurs dag og time, med tiltagende måne i et luft- eller jordtegn.','The book makes pentacles in the day and hour of Mercury, with a waxing moon in an air or earth sign.'):_(`${h.e[0]} dag og time passer til pentaklen. Tiltagende måne gør det stærkest, men til daglig brug er timen nok.`,`The day and hour of ${h.e[1]} suit this pentacle. A waxing moon is strongest, but for everyday use the hour is enough.`);
+ $('wins').innerHTML=W.map((w,k)=>`<button data-w="${k}" aria-pressed="${w==win}"><b>${cap(dm(w.s))}</b><b>${hm(w.s)} ${_('til','to')} ${hm(w.e)}</b><span class="mut sm">${w.m.dark?_('Nymåne, bogen fraråder','New moon, the book advises against it'):w.m.wax?_('Tiltagende måne','Waxing moon'):_('Aftagende måne','Waning moon')} ${_('i','in')} ${q2(w.m.sign)} (${q2(w.m.el)})</span><span class="sm">${['',_('Kun timen','Hour only'),_('Dag og time','Day and hour'),_('Alt passer','All match')][w.r]}</span></button>`).join('')||_('<p>Ingen tider fundet for dette sted.</p>','<p>No times found for this place.</p>');
+ $('pdl').innerHTML=[[_('Vers','Verse'),vers(a.v)||_('Intet vers angivet','No verse given')],[_('Farve','Colour'),q2(p.col)],['Metal',q2(p.met)],[_('Ærkeengel','Archangel'),p.arc],[_('Engel','Angel'),p.ang],...(a.x?[[_('Særligt','Special'),q2(a.x)]]:[])].map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('');steps()}
+function list(){const a=by[S.pen],p=P[a.p],V=vers(a.v),v=a.v?_(`Læs ${V}, som hører til pentaklen`,`Read ${V}, which belongs to the pentacle`):_('Sig pentaklens formål højt','Say the purpose of the pentacle aloud'),col=q2(p.col).toLowerCase(),u=q2(a.use);
+ return{vie:[[-20,_('Gør klar','Prepare'),_('Ryd og rengør rummet, vask dig, og læg det hele frem: pentakel, lys, røgelse, stof og salmerne.','Clear and clean the room, wash, and lay everything out: pentacle, candle, incense, cloth and the psalms.')],[0,_('Tænd','Light'),_(`Lys, gerne ${col}, og røgelse. Bogens blanding er røgelsesharpiks, mastiks og aloetræ.`,`A candle, ideally ${col}, and incense. The book’s blend is frankincense, mastic and aloeswood.`)],[.1,_('Cirklen','The circle'),_('Stil dig mod øst. Træk en cirkel, med kniv, finger eller i tankerne.','Face east. Draw a circle with a knife, a finger or in your mind.')],[.18,_('Salmerne','The psalms'),_('Hold pentaklen i røgen, og læs Salme 8, 21, 27, 29, 32, 51, 72 og 134.','Hold the pentacle in the smoke and read Psalms 8, 21, 27, 29, 32, 51, 72 and 134.')],[.68,_('Vielsen','The consecration'),v+_(`. Bed med egne ord om, at den bliver viet, og nævn ${p.ang}.`,`. Ask in your own words for it to be consecrated, and name ${p.ang}.`)],[.85,_('Formålet','The purpose'),u+_(': sig, hvad det betyder for dig.',': say what that means to you.')],[.93,_('Luk','Close'),_('Giv den røg igen, tak, og pak den i silke eller et rent stykke stof.','Give it smoke again, give thanks, and wrap it in silk or a clean cloth.')]],
+ brug:[[-5,_('Gør klar','Prepare'),_('Vask hænder, og find et sted med ro.','Wash your hands and find a quiet spot.')],[0,_('Tænd','Light'),_(`Et lys, gerne ${col}.`,`A candle, ideally ${col}.`)],[.2,_('Verset','The verse'),v+'.'],[.5,_('Formålet','The purpose'),_('Hold pentaklen, og sig ét konkret ønske.','Hold the pentacle and state one concrete wish.')],[.8,_('Tag den på','Put it on'),_('Bær den resten af dagen, eller læg den på alteret.','Wear it for the rest of the day, or lay it on the altar.')]],
+ lav:[[-30,_('Gør klar','Prepare'),_('Rent rum, røgelse, papir eller metal, pen og farver. Tegn en kladde på forhånd.','A clean room, incense, paper or metal, pen and colours. Make a draft beforehand.')],[0,_('Begynd i timen','Begin in the hour'),_('Start først, når timen er begyndt.','Do not start until the hour has begun.')],[.08,_('Cirkler og tegn','Circles and signs'),_(`Tegn ydercirklerne først, så figuren i midten. Planetens farve er ${col}; bogen bruger også guld, rød og himmelblå.`,`Draw the outer circles first, then the figure in the middle. The planet’s colour is ${col}; the book also uses gold, red and sky blue.`)],[.6,_('Navne og vers','Names and verse'),a.v?_(`Skriv navnene og verset (${V}) i kanten.`,`Write the names and the verse (${V}) around the rim.`):_('Skriv navnene i kanten.','Write the names around the rim.')],[.92,_('Stop og pak ind','Stop and wrap'),_('Nåede du det ikke, venter du til næste rigtige dag og time. Vielsen er et skridt for sig.','If you did not finish, wait for the next proper day and hour. The consecration is a step of its own.')]]}[S.mode]}
+function steps(){if(!win){$('steps').innerHTML=$('len').innerHTML='';return}const t=Date.now(),s=Math.max(win.s,win.s<t&&!win.st?win.st=t:win.st||0),L=win.e-s,N=S.mode=='brug'?Math.min(L,15*6e4):L,l=list().map(x=>({t:s+(x[0]<0?x[0]*6e4:x[0]*N),h:x[1],b:x[2]}));
+ win.l=l;$('len').innerHTML=`<b>${dur(N)}</b> ${cap(dm(s))} ${_('fra','from')} ${hm(s)} ${_('til','to')} ${hm(s+N)}${S.mode=='brug'?'':win.st?_(', resten af planettimen',', the rest of the planetary hour'):_(', hele planettimen',', the whole planetary hour')}.`;
+ $('steps').innerHTML=l.map((x,k)=>`<li class="${t>=x.t&&t<(l[k+1]?.t||s+N)?'on':''}"><time>${hm(x.t)}</time><span><b>${x.h}</b>${x.b}</span></li>`).join('')}
+function dayv(){const x=view=view||cur(Date.now()),t=Date.now(),p=P[x.r];$('date').value=iso(x.d);if(isNaN(x.a)||isNaN(x.b)||isNaN(x.c)){$('dtitle').textContent=cap(dm(x.d));$('dgood').textContent=_('Ingen solopgang eller solnedgang her den dag.','No sunrise or sunset here that day.');$('hours').innerHTML='';return}
+ const m=moon((x.a+x.b)/2),mine=S.mine.map(i=>by[i]).filter(a=>a.p==x.r);
+ $('dtitle').textContent=_(`${cap(dm(x.d))} er ${p.e[0]} dag`,`${cap(dm(x.d))} is the day of ${p.e[1]}`);
+ $('dgood').textContent=_(`God til ${p.good[0]}. Farve: ${p.col[0].toLowerCase()}. Engel: ${p.ang}. Månen er ${m.name[0]} i ${m.sign[0]}`,`Good for ${p.good[1]}. Colour: ${p.col[1].toLowerCase()}. Angel: ${p.ang}. The Moon is ${m.name[1]} in ${m.sign[1]}`)+(m.dark?_(': begynd ikke noget nyt',': do not begin anything new'):m.wax?_(': god til at begynde og bygge op',': good for beginning and building up'):_(': bedre til at slippe og afslutte',': better for letting go and finishing'))+'.'+(mine.length?_(` Af dine passer ${p.e[0]} ${mine.map(a=>a.k+'.').join(', ')} pentakel.`,` Of yours, these fit: ${mine.map(name).join(', ')}.`):S.mine.length?_(' Ingen af dine pentakler hører til dagen, men de har stadig deres egne timer.',' None of your pentacles belong to this day, but they still have their own hours.'):'');
+ const f=(a,b)=>x.h.slice(a,b).map(h=>`<div class="hr ${t>=h.s&&t<h.e?'on':t>=h.e?'past':''}">${ball(h.p)}<span>${hm(h.s)} ${_('til','to')} ${hm(h.e)}</span><span>${q2(P[h.p].n)}${t>=h.s&&t<h.e?_(', nu',', now'):h.p==x.r?_(', dagens planet',', ruler of the day'):''}</span></div>`).join('');
+ $('hours').innerHTML=`<div><h3>${_('Dag','Day')}</h3>${f(0,12)}</div><div><h3>${_('Nat','Night')}</h3>${f(12,24)}</div>`}
+function place(){$('city').innerHTML=[...Object.keys(C),'Eget sted'].map(c=>`<option value="${c}" ${c==S.city?'selected':''}>${c=='Eget sted'?_(c,'Own place'):li&&c=='København'?'Copenhagen':c}</option>`).join('');$('lat').value=S.lat;$('lon').value=S.lon}
+const words=()=>{li=S.lang=='en'?1:0;document.documentElement.lang=S.lang;$('lang').textContent=_('English','Dansk');document.querySelectorAll('[data-en]').forEach(e=>{e.dataset.da??=e.textContent;e.textContent=e.dataset[S.lang]});$('prev').ariaLabel=_('Forrige dag','Previous day');$('next').ariaLabel=_('Næste dag','Next day');$('date').ariaLabel=_('Dato','Date')};
+// Hanen er syntetiseret: ingen lydfiler. [tid, Hz] pr. stavelse
+let ac=null;const wake=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}};
+function call(full){wake();if(!ac)return;const t0=ac.currentTime+.05,f=ac.createBiquadFilter(),f2=ac.createBiquadFilter();f.type=f2.type='bandpass';f.frequency.value=1250;f2.frequency.value=2600;f.Q.value=2;f2.Q.value=4;f.connect(ac.destination);f2.connect(ac.destination);
+ for(const p of full?[[[0,420],[.06,640],[.16,560]],[[.22,560],[.28,760],[.38,700]],[[.44,640],[.52,900],[.64,840]],[[.7,780],[.85,1020],[1.5,960],[2,520]]]:[[[0,420],[.05,520],[.1,380]],[[.16,480],[.24,880],[.5,430]]]){const o=ac.createOscillator(),g=ac.createGain(),a=t0+p[0][0],b=t0+p[p.length-1][0];o.type='sawtooth';p.forEach((q,i)=>i?o.frequency.linearRampToValueAtTime(q[1],t0+q[0]):o.frequency.setValueAtTime(q[1],a));g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.5,a+.02);g.gain.setValueAtTime(.45,Math.max(a+.03,b-.08));g.gain.linearRampToValueAtTime(0,b);o.connect(g);g.connect(f);g.connect(f2);o.start(a);o.stop(b+.02)}}
+document.addEventListener('pointerdown',()=>{if(S.crow!='off')wake()});
+const draw=()=>{hero();goals();plan(1);dayv();lib();save()};
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-h]');if(!b)return;const d=b.dataset;
+ if(d.h){sel=sel==+d.h?null:+d.h;hero()}else if(d.goal){S.goal=d.goal;S.pen=G[d.goal].find(i=>S.mine.includes(i))||G[d.goal][0];win=null;draw()}
+ else if(d.pen){S.pen=d.pen;win=null;draw();$('plan').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ else if(d.mode){S.mode=d.mode;win=null;plan();save()}else if(d.w){win=W[+d.w];document.querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x==b));steps()}
+ else if(d.f){S.filt=d.f;lib();save()}else if(b.id=='prev'||b.id=='next'){view=day(add(view.d,b.id=='next'?1:-1));dayv()}else if(b.id=='today'){view=null;dayv()}
+ else if(b.id=='lang'){S.lang=S.lang=='en'?'da':'en';words();place();draw()}else if(b.id=='test')call(S.crow!='hour');
+ else if(b.id=='copy'&&win){navigator.clipboard.writeText(name(by[S.pen])+'\n'+$('len').textContent+'\n\n'+win.l.map(x=>hm(x.t)+'  '+x.h+': '+x.b).join('\n')).then(()=>$('copied').textContent=_('Kopieret','Copied')).catch(()=>$('copied').textContent=_('Kunne ikke kopiere her','Could not copy here'))}});
+document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value;if(i=='have'){S.mine=e.target.checked?[...S.mine,S.pen]:S.mine.filter(x=>x!=S.pen);draw()}
+ if(i=='crow'){S.crow=v;save();if(v!='off')call(v=='rise')}
+ if(i=='awake'){S.awake=e.target.checked;win=null;plan();save()}if(i=='date'&&v){const[y,m,d]=v.split('-').map(Number);view=day(new Date(y,m-1,d,12));dayv()}
+ if(i=='city'||i=='lat'||i=='lon'){if(i=='city'){S.city=v;if(C[v])[S.lat,S.lon]=C[v]}else{const m=i=='lat'?66:180,n=parseFloat(v);if(!isNaN(n))S[i]=Math.max(-m,Math.min(m,n));S.city='Eget sted'}place();view=view&&day(view.d);win=null;draw()}});
+$('awake').checked=S.awake;$('crow').value=S.crow;words();place();draw();
+const slot=()=>{const x=cur(Date.now());return x.d.getTime()+':'+x.h.findIndex(h=>Date.now()<h.e)};
+let was=cur(Date.now()).d.getTime(),old=slot();setInterval(()=>{const k=slot();if(k!=old){old=k;sel=null;const dawn=k.endsWith(':0');if(S.crow=='hour'||S.crow=='rise'&&dawn)call(dawn);dayv()}const n=cur(Date.now()).d.getTime();if(n!=was){if(view&&view.d.getTime()==was)view=null;was=n;sel=null;dayv()}hero();if(win&&win.e<Date.now())plan();else steps()},20000);
+}
+</script></body></html>
